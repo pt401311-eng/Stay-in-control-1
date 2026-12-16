@@ -1,0 +1,53 @@
+name: Build Android APK
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: stay-in-control-android-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 24 (Capacitor 9)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Validate application and migration logic
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('capacitor.config.json','utf8')); JSON.parse(require('fs').readFileSync('www/manifest.json','utf8')); JSON.parse(require('fs').readFileSync('package.json','utf8'));"
+          npm run validate
+      - name: Install Capacitor 9 dependencies
+        run: npm install --no-audit --no-fund
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Add Android permissions, notification sound, widget and calendar reader
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path('android/app/src/main/AndroidManifest.xml')
+          xml = manifest.read_text()
+          permissions = [
+              'android.permission.POST_NOTIFICATIONS',
+              'android.permission.SCHEDULE_EXACT_ALARM',
+              'android.permission.RECEIVE_BOOT_COMPLETED',
+              'android.permission.VIBRATE',
+              'android.permission.READ_CALENDAR',
+          ]
+          for permission in permissions:
+              marker = f'android:name="{permission}"'
+              if marker not in xml:
+                  xml = xml.replace('<application', f'<uses-permission android:name="{permission}" />\n    <application', 1)
+          receiver = '''<receiver android:name=".StayInControlWidget" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/sic_widget_info" /></receiver>'''
