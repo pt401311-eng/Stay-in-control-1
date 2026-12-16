@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/sic_widget_root" android:layout_width="match_parent"
+  android:layout_height="match_parent" android:orientation="vertical"
+  android:gravity="center_vertical" android:padding="16dp"
+  android:background="@android:drawable/dialog_holo_light_frame">
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:text="STAY IN CONTROL" android:textStyle="bold" android:textSize="12sp"
+    android:textColor="#167C70" />
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:layout_marginTop="5dp" android:text="Your day. In focus."
+    android:textSize="15sp" android:textColor="#142525" />
+  <TextView android:id="@+id/sic_widget_capture" android:layout_width="wrap_content"
+    android:layout_height="wrap_content" android:layout_marginTop="9dp"
+    android:paddingHorizontal="12dp" android:paddingVertical="7dp"
+    android:background="#167C70" android:text="＋ Quick capture"
+    android:textStyle="bold" android:textSize="13sp" android:textColor="#FFFFFF" />
+</LinearLayout>

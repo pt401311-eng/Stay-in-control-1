@@ -1,0 +1,12 @@
+{
+  "appId": "com.pradeep.stayincontrol",
+  "appName": "Stay In Control",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "sound": "sic_alert.wav",
+      "iconColor": "#167c70",
+      "smallIcon": "ic_stat_sic"
+    }
+  }
+}

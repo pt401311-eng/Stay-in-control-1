@@ -1,0 +1,17 @@
+{
+  "name": "stay-in-control",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Offline-first Android daily planner: focus, habits, tasks, goals, money and review.",
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/app": "^9.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs"
+  }
+}
