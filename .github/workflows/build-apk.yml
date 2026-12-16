@@ -15,6 +15,24 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+      - name: Arrange files (works even if uploaded without folders)
+        run: |
+          mkdir -p www scripts docs android-notification/res/raw android-notification/res/drawable android-widget/src/main/java/com/pradeep/stayincontrol android-widget/res/xml android-widget/res/layout android-calendar/src/main/java/com/pradeep/stayincontrol
+          mv_if() { if [ -f "$1" ] && [ ! -f "$2" ]; then mv "$1" "$2"; fi; }
+          for f in index.html manifest.json sw.js icon-192.png icon-512.png; do mv_if "$f" "www/$f"; done
+          mv_if validate.mjs scripts/validate.mjs
+          mv_if QA-TEST-PLAN.md docs/QA-TEST-PLAN.md
+          mv_if sic_alert.wav android-notification/res/raw/sic_alert.wav
+          mv_if ic_stat_sic.xml android-notification/res/drawable/ic_stat_sic.xml
+          mv_if StayInControlWidget.java android-widget/src/main/java/com/pradeep/stayincontrol/StayInControlWidget.java
+          mv_if sic_widget_info.xml android-widget/res/xml/sic_widget_info.xml
+          mv_if sic_widget.xml android-widget/res/layout/sic_widget.xml
+          mv_if CalendarReaderPlugin.java android-calendar/src/main/java/com/pradeep/stayincontrol/CalendarReaderPlugin.java
+          missing=0
+          for f in www/index.html www/sw.js www/manifest.json www/icon-192.png www/icon-512.png scripts/validate.mjs android-notification/res/raw/sic_alert.wav android-notification/res/drawable/ic_stat_sic.xml android-widget/src/main/java/com/pradeep/stayincontrol/StayInControlWidget.java android-widget/res/xml/sic_widget_info.xml android-widget/res/layout/sic_widget.xml android-calendar/src/main/java/com/pradeep/stayincontrol/CalendarReaderPlugin.java package.json capacitor.config.json; do
+            if [ ! -f "$f" ]; then echo "::error::Missing file: $f"; missing=1; fi
+          done
+          [ "$missing" = 0 ]
       - name: Set up Node.js 24 (Capacitor 9)
         uses: actions/setup-node@v4
         with:
